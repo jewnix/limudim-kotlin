@@ -71,7 +71,7 @@ calculation, and the change has to be ported by hand.
 
 ### Releasing a version
 
-Publish a release on GitHub with a new tag, such as `v0.1.0`. The tag is the version: a workflow builds that version,
+Publish a release on GitHub with a new tag in the form `v0.1.0`. The tag is the version: a workflow builds that version,
 signs it and uploads it to [Maven Central](https://central.sonatype.com/publishing/deployments), where it waits until
 someone presses Publish. A published version can never be changed or removed.
 

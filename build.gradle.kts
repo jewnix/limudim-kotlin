@@ -33,6 +33,7 @@ kotlin {
     }
 }
 
+// The Jar that Gradle imports by itself is a narrower one, which leaves out the iPhone libraries' jars.
 tasks.withType<Jar>().configureEach {
     from("LICENSE") { into("META-INF") }
 }
