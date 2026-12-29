@@ -30,7 +30,11 @@ as `dirshuAmudYomiStart`.
 It runs on the JVM, on Android (with the JVM library) and on iPhones. For Daf Yomi, use
 [KosherKotlin](https://github.com/kdroidFilter/KosherKotlin).
 
-It is not on Maven Central yet.
+It is on Maven Central. [Releases](https://github.com/jewnix/limudim-kotlin/releases) has the newest version:
+
+```kotlin
+implementation("io.github.jewnix:limudim-kotlin:0.1.0")
+```
 
 ## Where it comes from
 
