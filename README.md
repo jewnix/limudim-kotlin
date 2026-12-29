@@ -69,6 +69,12 @@ docker compose run --rm hebcal
 Commit what it wrote and run the tests. A changed table is then done. When a test still fails, Hebcal changed a
 calculation, and the change has to be ported by hand.
 
+### Releasing a version
+
+Publish a release on GitHub with a new tag, such as `v0.1.0`. The tag is the version: a workflow builds that version,
+signs it and uploads it to [Maven Central](https://central.sonatype.com/publishing/deployments), where it waits until
+someone presses Publish. A published version can never be changed or removed.
+
 ## License
 
 [BSD-2-Clause](LICENSE), as hebcal-learning is. It depends on KosherKotlin, which is under the LGPL 2.1, so an app that

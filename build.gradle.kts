@@ -1,3 +1,4 @@
+import org.gradle.jvm.tasks.Jar
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -7,7 +8,6 @@ plugins {
 }
 
 group = "io.github.jewnix"
-version = "0.1.0"
 
 kotlin {
     explicitApi()
@@ -39,6 +39,7 @@ tasks.withType<Jar>().configureEach {
 
 mavenPublishing {
     publishToMavenCentral()
+    signAllPublications()
 
     pom {
         name = "limudim-kotlin"
