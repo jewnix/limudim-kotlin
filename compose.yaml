@@ -1,0 +1,27 @@
+# The whole build, with nothing installed on the computer but Docker. README.md has the commands.
+x-base: &base
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  init: true
+  volumes:
+    - .:/work
+
+services:
+  gradle:
+    <<: *base
+    image: eclipse-temurin:21-jdk
+    working_dir: /work
+    mem_limit: 8g
+    environment:
+      HOME: /work/.cache
+      GRADLE_USER_HOME: /work/.cache/gradle
+      KONAN_DATA_DIR: /work/.cache/konan
+    entrypoint: ["./gradlew", "--no-daemon"]
+  hebcal:
+    <<: *base
+    image: node:22-bookworm
+    working_dir: /work/tools/hebcal
+    environment:
+      HOME: /work/.cache
+      # Hebcal's dates are in the computer's own time zone, and the script writes them in this one.
+      TZ: UTC
+    command: sh -c "npm ci --ignore-scripts --no-audit --no-fund && node update.mjs"

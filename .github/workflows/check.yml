@@ -1,0 +1,31 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  hebcal:
+    name: The tables and answers are Hebcal's
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm hebcal
+      # Fails when the version of Hebcal in tools/hebcal/package.json gives other tables or answers.
+      - run: git diff --exit-code
+
+  tests:
+    name: Tests, on the JVM and the iPhone simulator
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: ./gradlew ktlintCheck jvmTest iosSimulatorArm64Test

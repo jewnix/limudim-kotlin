@@ -1,0 +1,9 @@
+{
+  "name": "limudim-hebcal",
+  "description": "Reads Hebcal's tables and answers, for limudim-kotlin's own tables and tests",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hebcal/learning": "6.13.2"
+  }
+}
