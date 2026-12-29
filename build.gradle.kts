@@ -1,3 +1,4 @@
+import org.gradle.jvm.tasks.Jar
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -7,7 +8,6 @@ plugins {
 }
 
 group = "io.github.jewnix"
-version = "0.1.0"
 
 kotlin {
     explicitApi()
@@ -33,12 +33,14 @@ kotlin {
     }
 }
 
+// The Jar that Gradle imports by itself is a narrower one, which leaves out the iPhone libraries' jars.
 tasks.withType<Jar>().configureEach {
     from("LICENSE") { into("META-INF") }
 }
 
 mavenPublishing {
     publishToMavenCentral()
+    signAllPublications()
 
     pom {
         name = "limudim-kotlin"
